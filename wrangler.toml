@@ -39,5 +39,5 @@ run_worker_first = ["/api/*"]
 #   npx wrangler secret put RESEND_API_KEY
 # or d7-site > Settings > Variables and secrets in the dashboard.
 [vars]
-ALERT_TO = "rob@d7sol.com,david@d7sol.com"
+ALERT_TO = "rob@d7sol.com,david@d7sol.com,wayne@d7sol.com"
 ALERT_FROM = "D7 Solutions website <website@d7solutions.net>"
