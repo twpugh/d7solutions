@@ -1,8 +1,8 @@
 # d7solutions.net
 
 > **Status (Dec 2026):** Cloudflare deploys `main` from this repo to the
-> `d7-site` Worker. The leads database and email alerts are not set up yet, so
-> the contact form asks visitors to call.
+> `d7-site` Worker. Contact form messages are stored in the D1 database
+> `d7-leads`; `/api/health` shows whether email alerts are working.
 >
 > **Preview:** every push to `main` publishes `site/` to GitHub Pages via
 > `.github/workflows/preview-pages.yml`. The contact form does not work on the

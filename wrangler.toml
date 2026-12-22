@@ -23,17 +23,11 @@ html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
 run_worker_first = ["/api/*"]
 
-# Leads database: NOT created yet, so the binding is commented out. A placeholder
-# id here can make Cloudflare reject the whole deploy. Until it is enabled the site works
-# and the contact form asks visitors to call instead. To turn it on, create the
-# database once in the D7 Cloudflare account:
-#   npx wrangler d1 create d7-leads
-# then apply schema.sql (see CUTOVER.md, step B2), uncomment the four lines
-# below and paste in the database_id.
-# [[d1_databases]]
-# binding = "LEADS"
-# database_name = "d7-leads"
-# database_id = "PASTE-ID-HERE"
+# Leads database (Cloudflare D1), created from schema.sql. The id is not a secret.
+[[d1_databases]]
+binding = "LEADS"
+database_name = "d7-leads"
+database_id = "c628f32c-409c-4a2b-8f41-697b89cc538c"
 
 # Non-secret alert settings. Secrets (RESEND_API_KEY) are NOT put here:
 #   npx wrangler secret put RESEND_API_KEY
