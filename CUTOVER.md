@@ -27,7 +27,8 @@ Resend account (free), and someone from D7 present for the cutover call.
       npx wrangler login
       npx wrangler d1 create d7-leads
       ```
-      Copy the `database_id` it prints into `wrangler.toml` (replace the zeros).
+      In `wrangler.toml`, uncomment the `[[d1_databases]]` block and paste in the
+      `database_id` it prints.
       Apply the table and push:
       ```bash
       npx wrangler d1 execute d7-leads --remote --file=schema.sql

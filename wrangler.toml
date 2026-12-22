@@ -11,13 +11,17 @@ name = "d7-site"
 compatibility_date = "2026-08-01"
 pages_build_output_dir = "site"
 
-# Leads database. Create it once in the D7 Cloudflare account:
+# Leads database: NOT created yet, so the binding is commented out. A placeholder
+# id here can make Cloudflare reject the whole deploy. Until it is enabled the site works
+# and the contact form asks visitors to call instead. To turn it on, create the
+# database once in the D7 Cloudflare account:
 #   npx wrangler d1 create d7-leads
-# then paste the database_id it prints below and apply schema.sql (see CUTOVER.md, step B2).
-[[d1_databases]]
-binding = "LEADS"
-database_name = "d7-leads"
-database_id = "00000000-0000-0000-0000-000000000000"   # <- replace after `wrangler d1 create`
+# then apply schema.sql (see CUTOVER.md, step B2), uncomment the four lines
+# below and paste in the database_id.
+# [[d1_databases]]
+# binding = "LEADS"
+# database_name = "d7-leads"
+# database_id = "PASTE-ID-HERE"
 
 # Non-secret alert settings. Secrets (RESEND_API_KEY) are NOT put here:
 #   npx wrangler pages secret put RESEND_API_KEY
