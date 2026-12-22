@@ -33,5 +33,5 @@ database_id = "c628f32c-409c-4a2b-8f41-697b89cc538c"
 #   npx wrangler secret put RESEND_API_KEY
 # or d7-site > Settings > Variables and secrets in the dashboard.
 [vars]
-ALERT_TO = "david@d7sol.com"   # who gets contact form emails; separate several with commas
+ALERT_TO = "david@d7sol.com,wayne@d7sol.com"   # who gets contact form emails; separate several with commas
 ALERT_FROM = "D7 Solutions website <website@d7solutions.net>"
