@@ -1,23 +1,22 @@
 # d7solutions.net
 
-> **Status (Nov 2026):** imported from the vendor hand-off package (prepared
-> Cloudflare Pages release, source snapshot of 23 Oct 2026, every file checked
-> against the hand-off SHA-256 manifest). Not yet deployed to Cloudflare; the
-> live site is still served by the old host until cutover.
+> **Status (Dec 2026):** Cloudflare deploys `main` from this repo to the
+> `d7-site` Worker. The leads database and email alerts are not set up yet, so
+> the contact form asks visitors to call.
 >
 > **Preview:** every push to `main` publishes `site/` to GitHub Pages via
 > `.github/workflows/preview-pages.yml`. The contact form does not work on the
-> preview (GitHub Pages can't run `functions/`).
+> preview (GitHub Pages can't run the Worker code).
 >
 > **Never commit secrets or lead data.** API keys and tokens go in Cloudflare
-> Pages › Settings › Variables and secrets.
+> d7-site › Settings › Variables and secrets.
 
 The D7 Solutions website: a static site plus a contact form, hosted on
-**Cloudflare Pages** with the form's leads in a **Cloudflare D1** database.
+**Cloudflare Workers** with the form's leads in a **Cloudflare D1** database.
 No server to run.
 
 ```
-visitor -> Cloudflare (TLS, edge) -> Pages static files + functions/api/*
+visitor -> Cloudflare (TLS, edge) -> static files (site/) + src/api/*
                                           |
                                           +-> D1 "d7-leads"  (every submission, stored first)
                                           +-> alert email (Resend) or webhook, retried if it fails
@@ -35,10 +34,11 @@ content/posts/     blog posts as markdown (front matter + body)
 content/pages/     prose pages (privacy notice)
 assets/            css, logos, images (copied verbatim)
 pages/             _headers and _redirects, copied to site/ by the build
-site/              GENERATED - never edit by hand; build.py wipes it. Committed, so Pages needs no build step.
-functions/api/     contact.js (form intake), health.js, alerts/flush.js
+site/              GENERATED - never edit by hand; build.py wipes it. Committed, so Cloudflare needs no build step.
+src/worker.js      Worker entry point: routes /api/* to src/api/
+src/api/           contact.js (form intake), health.js, alerts/flush.js
 schema.sql         the D1 table
-wrangler.toml      Pages project config: output dir, D1 binding, non-secret alert settings
+wrangler.toml      Worker config: static files, D1 binding, non-secret alert settings
 ```
 
 ## Everyday tasks
@@ -50,7 +50,7 @@ python build/build.py
 git add -A && git commit -m "Update copy" && git push
 ```
 
-Pages deploys `main` on every push (about a minute). Needs Python 3 with
+Cloudflare deploys `main` on every push (about a minute). Needs Python 3 with
 `pip install markdown jinja2`.
 
 **Add a blog post** → drop a markdown file in `content/posts/`:
@@ -81,7 +81,7 @@ never a lead. The response says `"stored"` instead of `"sent"` whenever no
 alert went out, and the page then tells the visitor to call instead of promising
 a quick reply.
 
-Settings (Pages › Settings › Variables and secrets, or `wrangler.toml` for the non-secret ones):
+Settings (d7-site › Settings › Variables and secrets, or `wrangler.toml` for the non-secret ones):
 
 | Name | Secret? | Meaning |
 |---|---|---|
@@ -124,5 +124,5 @@ body cap, per-field length caps, email shape check.
 ```bash
 npm install -g wrangler        # once (Node 20+)
 npx wrangler d1 execute d7-leads --local --file=schema.sql
-npx wrangler pages dev         # prints the local URL to open
+npx wrangler dev         # prints the local URL to open
 ```

@@ -12,7 +12,7 @@ import { configured, recipients } from "./contact.js";
 const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
 export async function onRequestGet({ request, env }) {
-  const body = { ok: true, site: "d7solutions.net", host: "cloudflare-pages" };
+  const body = { ok: true, site: "d7solutions.net", host: "cloudflare-workers" };
   try {
     try {
       const r = await env.ASSETS.fetch(new URL("/build.json", request.url));

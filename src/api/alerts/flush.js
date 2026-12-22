@@ -2,7 +2,7 @@
  * POST /api/alerts/flush — retry alerts for stored leads that were never delivered.
  *
  * Guarded by a shared secret so only D7 can trigger it:
- *   npx wrangler pages secret put FLUSH_TOKEN      (any long random string)
+ *   npx wrangler secret put FLUSH_TOKEN      (any long random string)
  *   curl -X POST -H "X-Flush-Token: <token>" https://www.d7solutions.net/api/alerts/flush
  *
  * With no FLUSH_TOKEN configured the route answers 404, so it is inert until

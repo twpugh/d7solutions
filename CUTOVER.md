@@ -1,4 +1,9 @@
-# Going live on Cloudflare Pages — D7's checklist
+# Going live on Cloudflare — D7's checklist
+
+> **Superseded in part (Dec 2026).** The site now deploys as a Cloudflare
+> *Worker* (`d7-site`), not a Pages project, and the domain is already in D7's
+> Cloudflare account. Skip B1 and section C. For B2 to B6, use `wrangler secret`
+> in place of `wrangler pages secret` and the live domain in place of `pages.dev`.
 
 This takes d7solutions.net from its current host to D7's own Cloudflare account.
 Everything up to step C6 is invisible to the public; the site keeps running on

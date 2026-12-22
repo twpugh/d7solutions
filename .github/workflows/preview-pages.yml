@@ -1,9 +1,9 @@
 # Preview of the site on GitHub Pages, deployed on every push to main.
 #
-# This is a preview only. Production will be Cloudflare Pages (see CUTOVER.md),
-# which serves site/ as-is at the domain root and runs functions/ for the
+# This is a preview only. Production is the Cloudflare Worker in
+# wrangler.toml, which serves site/ as-is at the domain root and runs src/ for the
 # contact form. GitHub Pages serves this repo under /<repo-name>/ and cannot run
-# functions, so this workflow copies site/, rewrites root-relative links to
+# that code, so this workflow copies site/, rewrites root-relative links to
 # include that base path, and publishes the copy. The contact form will not
 # submit on the preview.
 

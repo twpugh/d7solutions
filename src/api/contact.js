@@ -1,5 +1,5 @@
 /**
- * POST /api/contact — contact-form intake for d7solutions.net on Cloudflare Pages.
+ * POST /api/contact — contact-form intake for d7solutions.net on Cloudflare Workers.
  *
  * Contract the page's JavaScript (templates/contact.html) speaks:
  *
@@ -12,7 +12,7 @@
  * "stored", not "sent", whenever no alert channel delivered — it never claims
  * an email went out. The page shows a different message for "stored".
  *
- * Alert channels, tried in this order (set as Pages variables / secrets):
+ * Alert channels, tried in this order (set as Worker variables / secrets):
  *   RESEND_API_KEY + ALERT_TO (+ ALERT_FROM)  -> email via https://resend.com
  *   ALERT_WEBHOOK                             -> POST JSON to any catch hook
  * ALERT_TO is comma-separated. ALERT_FROM must be on a domain verified in Resend.

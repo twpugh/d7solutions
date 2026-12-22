@@ -1,15 +1,27 @@
-# Cloudflare Pages project for d7solutions.net.
+# Cloudflare Worker project for d7solutions.net.
 #
 # The site is pre-built and committed under site/ (python build/build.py), so
-# the Pages project needs NO build command: output directory = site.
-# Functions under functions/ are deployed alongside it automatically.
+# there is NO build command. Cloudflare is connected to this GitHub repo and
+# runs `npx wrangler deploy` on every push to main.
 #
-# Local preview:   npx wrangler pages dev
-# Deploy by hand:  npx wrangler pages deploy      (or connect the GitHub repo)
+# The custom domains (www.d7solutions.net and d7solutions.net) are attached in the
+# Cloudflare dashboard: Workers & Pages > d7-site > Domains.
+#
+# Local preview:   npx wrangler dev
+# Deploy by hand:  npx wrangler deploy
 
 name = "d7-site"
+main = "src/worker.js"
 compatibility_date = "2026-08-01"
-pages_build_output_dir = "site"
+workers_dev = false      # served only on the custom domains
+preview_urls = false
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
 # Leads database: NOT created yet, so the binding is commented out. A placeholder
 # id here can make Cloudflare reject the whole deploy. Until it is enabled the site works
@@ -24,8 +36,8 @@ pages_build_output_dir = "site"
 # database_id = "PASTE-ID-HERE"
 
 # Non-secret alert settings. Secrets (RESEND_API_KEY) are NOT put here:
-#   npx wrangler pages secret put RESEND_API_KEY
-# or Pages > Settings > Variables and secrets in the dashboard.
+#   npx wrangler secret put RESEND_API_KEY
+# or d7-site > Settings > Variables and secrets in the dashboard.
 [vars]
 ALERT_TO = "rob@d7sol.com,david@d7sol.com"
 ALERT_FROM = "D7 Solutions website <website@d7solutions.net>"
