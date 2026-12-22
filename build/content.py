@@ -26,7 +26,7 @@ CONTACTS = [
         "phone": "515.231.8508",
         "phone_href": "+15152318508",
         "email": "david@d7sol.com",
-        "photo": None,
+        "photo": "/assets/img/david-fincham.jpg",
     },
     {
         "name": "Rob Fisher",
